@@ -1,0 +1,143 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login E-Classroom</title>
+
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/login.css?v=2">
+</head>
+
+<body class="login-page">
+
+    <main class="login-wrapper">
+
+        <!-- PANEL KIRI -->
+        <section class="welcome-panel">
+
+            <div class="brand">
+                <div class="brand-logo">E</div>
+
+                <div>
+                    <h2>E-Classroom</h2>
+                    <p>Learning Management System</p>
+                </div>
+            </div>
+
+            <div class="welcome-content">
+                <span class="welcome-label">WELCOME TO E-CLASSROOM</span>
+
+                <h1>
+                    Learn More,<br>
+                    <span>Achieve More.</span>
+                </h1>
+
+                <p>
+                    Platform pembelajaran digital untuk
+                    mendukung kegiatan belajar mengajar
+                    menjadi lebih mudah dan terorganisir.
+                </p>
+
+                <div class="feature-list">
+                    <div class="feature-item">
+                        <span>✓</span>
+                        Akses materi pembelajaran
+                    </div>
+
+                    <div class="feature-item">
+                        <span>✓</span>
+                        Pengelolaan tugas dan nilai
+                    </div>
+
+                    <div class="feature-item">
+                        <span>✓</span>
+                        Pembelajaran lebih terorganisir
+                    </div>
+                </div>
+            </div>
+
+            <div class="welcome-footer">
+                Belajar lebih baik, bersama E-Classroom.
+            </div>
+
+            <div class="decor-circle circle-one"></div>
+            <div class="decor-circle circle-two"></div>
+
+        </section>
+
+        <!-- PANEL KANAN -->
+        <section class="login-panel">
+
+            <div class="login-container">
+
+                <div class="login-header">
+                    <div class="login-symbol">E</div>
+
+                    <h1>Login E-Classroom</h1>
+
+                    <p>Silakan masuk ke akun Anda.</p>
+                </div>
+
+                <form id="loginForm">
+
+                    <div class="form-group">
+                        <label for="role">Masuk sebagai</label>
+
+                        <select id="role" name="role" required>
+                            <option value="guru">Guru</option>
+                            <option value="siswa">Siswa</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="username">Username</label>
+
+                        <input
+                            type="text"
+                            id="username"
+                            name="username"
+                            placeholder="Masukkan username"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password</label>
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Masukkan password"
+                            required
+                        >
+                    </div>
+
+                    <button type="submit" class="login-button">
+                        Masuk ke Akun
+                    </button>
+
+                </form>
+
+                <div class="register-link">
+                    <p>Belum punya akun?</p>
+                    <a href="register.html">Daftar akun baru</a>
+                </div>
+
+                <div class="login-footer">
+                    E-Classroom © 2026
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="assets/js/auth.js"></script>
+
+</body>
+</html>

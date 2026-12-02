@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kelola Kelas - E-Classroom</title>
+
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/guru.css">
+    <link rel="stylesheet" href="assets/css/kelas.css">
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <aside class="sidebar">
+        <h2>E-Classroom</h2>
+        <p>Dashboard Guru</p>
+
+        <nav>
+            <a href="guru.html">Dashboard Guru</a>
+            <a href="#buatKelas">Buat Kelas</a>
+            <a href="#daftarKelasSection">Daftar Kelas</a>
+        </nav>
+
+        <button type="button" onclick="logout()">Logout</button>
+    </aside>
+
+    <main class="main-content">
+
+        <h1>Kelola Kelas</h1>
+        <p>Buat kelas baru dan lihat daftar kelas yang kamu miliki.</p>
+
+        <section id="buatKelas">
+            <h2>Buat Kelas Baru</h2>
+
+            <form onsubmit="event.preventDefault(); buatKelas();">
+
+                <label for="namaKelas">Nama Kelas</label>
+                <input
+                    type="text"
+                    id="namaKelas"
+                    placeholder="Contoh: Kelas X RPL 1"
+                    required
+                >
+
+                <label for="mapel">Mata Pelajaran</label>
+                <input
+                    type="text"
+                    id="mapel"
+                    placeholder="Contoh: Pemrograman Web"
+                    required
+                >
+
+                <button type="submit">Buat Kelas</button>
+
+            </form>
+        </section>
+
+        <hr>
+
+        <section id="daftarKelasSection">
+            <h2>Daftar Kelas Saya</h2>
+
+            <div id="daftarKelas">
+                Memuat daftar kelas...
+            </div>
+        </section>
+
+        <hr>
+
+        <a href="guru.html">← Kembali ke Dashboard Guru</a>
+
+    </main>
+
+</div>
+
+<script src="assets/js/script.js"></script>
+
+</body>
+</html>

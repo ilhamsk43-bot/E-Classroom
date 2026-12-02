@@ -1,0 +1,74 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar E-Classroom</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+    <main>
+        <div class="login-container">
+            <h1>Daftar E-Classroom</h1>
+            <p>Buat akun Guru atau Siswa.</p>
+
+            <form id="registerForm">
+
+                <label>Nama Lengkap:</label>
+                <input
+                    type="text"
+                    id="nama"
+                    name="nama"
+                    placeholder="Masukkan nama lengkap"
+                    required
+                >
+
+                <br><br>
+
+                <label>Jenis Akun:</label>
+                <select id="role" name="role" required>
+                    <option value="guru">Guru</option>
+                    <option value="siswa">Siswa</option>
+                </select>
+
+                <br><br>
+
+                <label>Username:</label>
+                <input
+                    type="text"
+                    id="username"
+                    name="username"
+                    placeholder="Buat username"
+                    required
+                >
+
+                <br><br>
+
+                <label>Password:</label>
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Minimal 8 karakter"
+                    minlength="8"
+                    required
+                >
+
+                <br><br>
+
+                <button type="submit">Daftar Sekarang</button>
+
+            </form>
+
+            <p>Sudah punya akun?</p>
+            <a href="login.html">Masuk di sini</a>
+
+        </div>
+    </main>
+
+    <script src="assets/js/auth.js"></script>
+
+</body>
+</html>

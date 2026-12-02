@@ -1,0 +1,270 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard Siswa - E-Classroom</title>
+
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/siswa.css">
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            E-<span>Classroom</span>
+        </div>
+
+        <nav class="sidebar-menu">
+
+            <a href="siswa.html" class="active">
+                🏠 Dashboard
+            </a>
+
+            <a href="#gabung">
+                ➕ Gabung Kelas
+            </a>
+
+            <a href="#kelas-saya">
+                📚 Kelas Saya
+            </a>
+
+            <a href="#materi">
+                📖 Materi Pembelajaran
+            </a>
+
+            <a href="#tugasSiswa">
+                📝 Tugas Pembelajaran
+            </a>
+
+            <a href="#" onclick="logout(); return false;">
+                🚪 Keluar
+            </a>
+
+        </nav>
+
+    </aside>
+
+
+    <!-- KONTEN UTAMA -->
+    <main class="main-content">
+
+        <!-- HEADER -->
+        <header class="topbar">
+
+            <div>
+                <h1>Dashboard Siswa</h1>
+
+                <p>
+                    Selamat datang di sistem E-Classroom.
+                </p>
+            </div>
+
+            <div class="profile">
+
+                <div class="profile-avatar">
+                    S
+                </div>
+
+                <div class="profile-info">
+                    <strong>Siswa</strong>
+                    <small>Peserta Didik</small>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- WELCOME -->
+        <section class="welcome-card">
+
+            <h2>Selamat Datang, Siswa!</h2>
+
+            <p>
+                Selamat belajar di platform E-Classroom.
+                Bergabunglah dengan kelas menggunakan kode
+                yang diberikan oleh guru dan akses materi
+                serta tugas pembelajaran dari guru.
+            </p>
+
+        </section>
+
+
+        <!-- STATISTIK -->
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <p class="stat-label">Kelas Saya</p>
+                <h3>📚</h3>
+            </div>
+
+            <div class="stat-card">
+                <p class="stat-label">Materi Tersedia</p>
+                <h3>📖</h3>
+            </div>
+
+            <div class="stat-card">
+                <p class="stat-label">Status Akun</p>
+                <h3 style="color: #16a34a;">Aktif</h3>
+            </div>
+
+        </section>
+
+
+        <!-- GABUNG KELAS -->
+        <section id="gabung">
+
+            <div class="section-header">
+                <h2>Gabung Kelas</h2>
+            </div>
+
+            <div class="form-card">
+
+                <h3>Masuk ke Kelas Baru</h3>
+
+                <p style="
+                    color: #64748b;
+                    font-size: 14px;
+                    margin-bottom: 20px;
+                ">
+                    Masukkan kode kelas yang diberikan oleh guru.
+                </p>
+
+                <div class="form-group">
+
+                    <label for="kodeGabung">
+                        Kode Kelas
+                    </label>
+
+                    <input
+                        type="text"
+                        id="kodeGabung"
+                        placeholder="Contoh: A8K2PX"
+                        autocomplete="off"
+                    >
+
+                </div>
+
+                <button
+                    type="button"
+                    class="btn"
+                    onclick="gabungKelas()">
+
+                    + Gabung Kelas
+
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- KELAS SAYA -->
+        <section id="kelas-saya" style="margin-top: 35px;">
+
+            <div class="section-header">
+                <h2>📚 Kelas Saya</h2>
+            </div>
+
+            <div id="kelasSiswa" class="empty-state">
+                Belum bergabung ke kelas.
+            </div>
+
+        </section>
+
+
+        <!-- MATERI -->
+        <section id="materi" style="margin-top: 35px;">
+
+            <div class="section-header">
+                <h2>📖 Materi Pembelajaran</h2>
+            </div>
+
+            <div id="materiSiswa" class="empty-state">
+                Belum ada materi pembelajaran.
+            </div>
+
+        </section>
+
+
+        <!-- TUGAS PEMBELAJARAN -->
+        <section id="tugasSiswa" style="margin-top: 35px;">
+
+            <div class="section-header">
+                <h2>📝 Tugas Pembelajaran</h2>
+            </div>
+
+            <div id="daftarTugasSiswa" class="empty-state">
+                Belum ada tugas dari guru.
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer class="footer">
+
+            © 2026 E-Classroom.
+            Sistem Pembelajaran Digital.
+
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+<script src="assets/js/script.js"></script>
+
+<!-- TOMBOL HAMBURGER -->
+<button class="hamburger-btn" id="hamburgerBtn" type="button"
+        aria-label="Buka menu" aria-expanded="false">
+    ☰
+</button>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const hamburgerBtn = document.getElementById("hamburgerBtn");
+    const sidebar = document.querySelector(".sidebar");
+
+    if (!hamburgerBtn || !sidebar) return;
+
+    const overlay = document.createElement("div");
+    overlay.className = "sidebar-overlay";
+    document.body.appendChild(overlay);
+
+    function toggleMenu() {
+        const isOpen = sidebar.classList.toggle("active");
+
+        overlay.classList.toggle("active", isOpen);
+        hamburgerBtn.setAttribute("aria-expanded", isOpen);
+        hamburgerBtn.innerHTML = isOpen ? "&times;" : "☰";
+    }
+
+    function closeMenu() {
+        sidebar.classList.remove("active");
+        overlay.classList.remove("active");
+        hamburgerBtn.setAttribute("aria-expanded", "false");
+        hamburgerBtn.innerHTML = "☰";
+    }
+
+    hamburgerBtn.addEventListener("click", toggleMenu);
+    overlay.addEventListener("click", closeMenu);
+
+    sidebar.querySelectorAll("a").forEach(function (link) {
+        link.addEventListener("click", closeMenu);
+    });
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,3 @@
+<?php
+echo "FOLDER AUTH BERHASIL DIAKSES!";
+?>
